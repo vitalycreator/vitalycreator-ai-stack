@@ -1,0 +1,48 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "VitalyCreator 3-Line Lead Card",
+  "description": "Minimal contract produced by n8n Cloud + OpenRouter and stored in Supabase before a human sends the first reply.",
+  "type": "object",
+  "required": [
+    "who",
+    "need",
+    "source",
+    "received_at"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "who": {
+      "type": "string",
+      "minLength": 2,
+      "maxLength": 140,
+      "description": "Person name, role or company in one short line."
+    },
+    "need": {
+      "type": "string",
+      "minLength": 5,
+      "maxLength": 240,
+      "description": "The single concrete outcome they want. If vague, clarify this line before quoting."
+    },
+    "source": {
+      "type": "string",
+      "minLength": 2,
+      "maxLength": 120,
+      "description": "Exact channel and UTM tag that brought the inquiry (for example: x / article / stack_13)."
+    },
+    "reply_channel": {
+      "type": "string",
+      "enum": [
+        "telegram",
+        "email",
+        "site_form",
+        "dm"
+      ],
+      "description": "Where the lead wrote from."
+    },
+    "received_at": {
+      "type": "string",
+      "format": "date-time",
+      "description": "ISO-8601 timestamp of the incoming message."
+    }
+  }
+}
